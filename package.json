@@ -1,0 +1,17 @@
+const { createClient } = require('@supabase/supabase-js');
+
+// Backend pakai SERVICE_ROLE key (bukan publishable key).
+// Service role bypass RLS sepenuhnya, jadi WAJIB hanya hidup di server,
+// JANGAN PERNAH dikirim ke frontend.
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!supabaseUrl || !supabaseServiceKey) {
+  console.warn('[supabase] SUPABASE_URL atau SUPABASE_SERVICE_ROLE_KEY belum di-set di environment variables.');
+}
+
+const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+  auth: { persistSession: false }
+});
+
+module.exports = supabase;
